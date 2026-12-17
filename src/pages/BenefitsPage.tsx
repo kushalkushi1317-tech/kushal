@@ -11,7 +11,7 @@ export const BenefitsPage: React.FC<BenefitsPageProps> = ({ onNavigate }) => {
 
   // Transparent engineering estimates based on ~12 kg green/dry fodder per cow per day
   const dailyFodderKg = cattleCount * 12;
-  const hopperCapacityKg = 40;
+  const hopperCapacityKg = 80;
   const cyclesPerDay = Math.ceil(dailyFodderKg / hopperCapacityKg);
   const manualHoursPerDay = ((cattleCount / 16) * 1.4).toFixed(1);
   const automatedOperatorMinutes = Math.round(cyclesPerDay * 3.5);
@@ -63,7 +63,7 @@ export const BenefitsPage: React.FC<BenefitsPageProps> = ({ onNavigate }) => {
             </h2>
             <p className="text-sm text-slate-600">
               Adjust the number of cattle in your shelter to preview estimated daily fodder volume,
-              40 kg hopper dispatch cycles, and manual cart-pushing time saved.
+              80 kg hopper dispatch cycles, and manual cart-pushing time saved.
             </p>
 
             <div className="space-y-2 pt-2">
@@ -107,7 +107,7 @@ export const BenefitsPage: React.FC<BenefitsPageProps> = ({ onNavigate }) => {
               <div className="mt-1 font-display text-2xl font-bold tabular-nums text-emerald-800">
                 {cyclesPerDay} / day
               </div>
-              <div className="mt-1 text-[11px] text-slate-500">40 kg hopper per circuit</div>
+              <div className="mt-1 text-[11px] text-slate-500">80 kg hopper per circuit</div>
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">

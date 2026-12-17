@@ -17,20 +17,20 @@ export const MILESTONES: MilestoneSpec[] = [
     id: 1,
     code: 'Milestone 1',
     title: 'Reservoir and Dock',
-    subtitle: 'Bulk feed storage, automated loading chute, and 24V docking pad',
+    subtitle: 'Direct overhead feed silo, gravity collection gate, and 24V dock bay',
     focusTarget: 'milestone-1',
     summary:
-      'Establishes the stationary feed infrastructure at the West end of the shelter. Bulk silage and dry fodder are stored in a weather-sealed galvanized silo and transferred via an inclined screw auger directly into the robot hopper whenever the vehicle returns to dock.',
+      'Establishes the stationary feed infrastructure directly above the West docking bay. Bulk silage and dry fodder are stored in an overhead galvanized silo on a four-pillar gantry so the 80 kg robot drives straight underneath and collects fodder directly from the reservoir valve without any intermediate escalator.',
     deliverables: [
-      'Bulk feed storage silo with conical discharge hopper',
-      'Inclined screw-auger feed transfer mechanism',
-      'Aligned loading chute positioned over the docking bay',
-      'Low-profile robot docking station with safety bollards',
+      'Elevated bulk feed reservoir silo over the docking bay',
+      'Direct bottom gravity discharge collar (no transfer escalator)',
+      'Four-pillar portal frame with clear drive-under robot clearance',
+      'Low-profile robot docking pad with safety bollards',
       'Spring-loaded copper charging contact plates',
-      'Automated hopper ultrasonic fill-level shutoff',
+      'Automated 80 kg hopper ultrasonic fill-level shutoff',
     ],
     mechanismNotes:
-      'When the robot docks, an alignment limit switch signals the reservoir auger motor to run until the hopper ultrasonic sensor detects 100% fill capacity.',
+      'When the robot parks directly beneath the overhead reservoir gate, an alignment switch opens the bottom gravity valve until the ultrasonic sensor detects 100% fill (80 kg).',
   },
   {
     id: 2,
@@ -68,7 +68,7 @@ export const MILESTONES: MilestoneSpec[] = [
       'Complete feeding history and station completion audit',
     ],
     mechanismNotes:
-      'Each completed loop serves up to 36 kg of measured fodder across 8 stalls before docking cleanly for battery top-up and next-cycle readiness.',
+      'Each completed loop delivers 72 kg of measured fodder (9.0 kg across 8 stalls) from the 80 kg hopper before docking under the reservoir for recharge and refill.',
   },
 ];
 
@@ -85,16 +85,16 @@ export const HOW_IT_WORKS_STEPS: WorkflowStepSpec[] = [
     stepNumber: 1,
     title: 'Feed is stored in the main reservoir',
     description:
-      'Chopped fodder, dry hay, and rationed grain mix are held in the elevated galvanized silo beside the shelter entry, protected from moisture and contamination.',
-    telemetryHighlight: 'Silo Reserve: 92% · Gravity Hopper Primed',
+      'Chopped fodder, dry hay, and rationed grain mix are held in the elevated galvanized reservoir silo mounted on a portal frame directly above the West dock bay.',
+    telemetryHighlight: 'Silo Reserve: 92% · Overhead Gravity Gate Ready',
     focusTarget: 'step-reservoir',
   },
   {
     stepNumber: 2,
-    title: 'Feed is transferred into the robot hopper',
+    title: 'Robot collects fodder directly from the reservoir',
     description:
-      'While parked on the West docking pad, the inclined transfer auger feeds measured fodder from the silo chute into the robot’s stainless steel onboard hopper.',
-    telemetryHighlight: 'Transfer Auger: Active · Hopper 32% → 100%',
+      'Parked straight beneath the silo cone valve, the robot opens its 80 kg stainless hopper to collect fodder directly from the reservoir—with no connecting escalator.',
+    telemetryHighlight: 'Reservoir Gate: Open · Hopper 32% → 100% (80 kg)',
     focusTarget: 'step-loading',
   },
   {
@@ -125,8 +125,8 @@ export const HOW_IT_WORKS_STEPS: WorkflowStepSpec[] = [
     stepNumber: 6,
     title: 'The feeding mechanism distributes feed into the trough',
     description:
-      'The front screw auger rotates for a calibrated interval, angling the discharge chute toward the trough to deposit a consistent 4.5 kg ration without spillage.',
-    telemetryHighlight: 'Auger Drive: 120 RPM · Dispensing 4.5 kg',
+      'The side-swivel screw auger swings over the concrete trough wall and rotates for a calibrated interval to deposit a consistent 9.0 kg ration without spillage.',
+    telemetryHighlight: 'Auger Drive: 120 RPM · Dispensing 9.0 kg',
     focusTarget: 'step-dispensing',
   },
   {
@@ -209,7 +209,7 @@ export const SYSTEM_COMPONENTS: HardwareComponentSpec[] = [
     summary:
       'High-torque 24V planetary and worm-geared DC motors driving the four industrial rubber wheels and the stainless feed dispensing screw auger.',
     roleInSystem:
-      'Delivers smooth low-speed torque (68 RPM) capable of hauling 45 kg of wet silage across damp concrete slabs without wheel slip.',
+      'Delivers smooth low-speed torque (68 RPM) capable of hauling an 80 kg wet silage payload across damp concrete slabs without wheel slip.',
     specs: [
       { label: 'Operating Voltage', value: '24 V DC' },
       { label: 'Rated Torque', value: '18 N·m Geared Output' },
@@ -256,10 +256,10 @@ export const SYSTEM_COMPONENTS: HardwareComponentSpec[] = [
     roleInSystem:
       'Meters exact fodder portions into concrete troughs on both North and South sides while minimizing bridging or spillage.',
     specs: [
-      { label: 'Hopper Volume', value: '85 Liters (~40 kg Silage)' },
+      { label: 'Hopper Volume', value: '160 Liters (80 kg Silage)' },
       { label: 'Material', value: 'Food-Grade 304 Stainless' },
       { label: 'Dosing Accuracy', value: '±5% by Timed Auger Revs' },
-      { label: 'Chute Swing', value: 'Left / Right Trough Aim' },
+      { label: 'Chute Swing', value: 'Side-Swivel Trough Aim' },
     ],
   },
   {
@@ -269,11 +269,11 @@ export const SYSTEM_COMPONENTS: HardwareComponentSpec[] = [
     summary:
       'Low-profile rectangular welded steel spaceframe (1.56 m × 0.92 m) with powder-coated side skirts, brushed steel bumpers, and 4 rugged rubber wheels.',
     roleInSystem:
-      'Maintains a low center of gravity inside narrow 3.2 m shed aisles while protecting electronics from dust, fodder debris, and washdowns.',
+      'Supports the 80 kg stainless feed hopper with a low center of gravity inside narrow shed aisles while protecting electronics from dust and washdowns.',
     specs: [
-      { label: 'Footprint', value: '1560 × 920 × 1080 mm' },
+      { label: 'Footprint', value: '1560 × 920 × 1310 mm' },
       { label: 'Wheel Diameter', value: '440 mm Treaded Rubber' },
-      { label: 'Payload Capacity', value: '50 kg Rated Load' },
+      { label: 'Payload Capacity', value: '80 kg Rated Load' },
       { label: 'Finish', value: 'Epoxy Green + Brushed Steel' },
     ],
   },
@@ -329,7 +329,7 @@ export const PROJECT_BENEFITS: BenefitSpec[] = [
     metric: '±5% Ration Uniformity',
     description:
       'Timed screw-auger dispensing delivers measured fodder to every stall trough so dominant cows do not deprive quieter cattle.',
-    comparison: 'Uniform 4.5 kg per station compared to uneven hand scooping.',
+    comparison: 'Uniform 9.0 kg per station compared to uneven hand scooping.',
   },
   {
     title: 'Better Feeding Management',
@@ -342,8 +342,8 @@ export const PROJECT_BENEFITS: BenefitSpec[] = [
     title: 'Reduced Unnecessary Human Effort',
     metric: 'Zero Heavy Lifting at Silo',
     description:
-      'Direct auger transfer from the bulk reservoir into the robot hopper removes repetitive shoveling during early-morning and late-evening shifts.',
-    comparison: 'Automated silo-to-hopper refill inside the enclosed docking bay.',
+      'Direct gravity collection beneath the overhead reservoir into the robot’s 80 kg hopper removes repetitive shoveling during early-morning and late-evening shifts.',
+    comparison: 'Direct overhead silo-to-hopper refill inside the docking bay.',
   },
   {
     title: 'Improved Operational Efficiency',

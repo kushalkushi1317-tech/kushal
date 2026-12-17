@@ -100,4 +100,5 @@ test('feeding station waypoints align cleanly beside north and south troughs', (
   assert.ok(southDispenseZs.length > 0);
   assert.ok(northDispenseZs.every((z) => Math.abs(z - -1.62) < 0.05));
   assert.ok(southDispenseZs.every((z) => Math.abs(z - 1.62) < 0.05));
+  assert.equal(s.history[0]?.dispensedKg, 9.0);
 });

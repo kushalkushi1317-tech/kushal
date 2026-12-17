@@ -71,10 +71,12 @@ export interface SimulationState {
 }
 
 export const TOTAL_STATIONS = 8;
+export const HOPPER_CAPACITY_KG = 80;
+export const RATION_PER_STATION_KG = 9.0;
 export const DISPENSE_DURATION_SEC = 1.8;
 export const LOAD_DURATION_SEC = 2.0;
 export const ROBOT_SPEED_MPS = 2.6;
-export const FEED_PER_STATION_PCT = 10.5;
+export const FEED_PER_STATION_PCT = 11.25;
 
 export const DOCK_POSITION = { x: -10.2, z: 0.0 };
 
@@ -157,9 +159,9 @@ export function startFeeding(state: SimulationState): SimulationState {
       stationsCompleted: 0,
       currentStation: null,
       troughLevels: resetTroughs,
-      locationLabel: 'Loading Feed from Bulk Silo',
-      motorStatus: 'Auger Transfer Active',
-      sensorStatus: 'Hopper Ultrasonic Filling',
+      locationLabel: 'Direct Collection at Reservoir Gate',
+      motorStatus: 'Reservoir Gravity Valve Open',
+      sensorStatus: '80 kg Hopper Ultrasonic Filling',
       isLoadingFeedActive: true,
       isDispensingActive: false,
     };
@@ -213,7 +215,7 @@ export function resumeFeeding(state: SimulationState): SimulationState {
       target === 'dispensing'
         ? 'Feed Screw Auger Active'
         : target === 'loading'
-          ? 'Auger Transfer Active'
+          ? 'Reservoir Gravity Valve Open'
           : 'DC Geared Drive · 68 RPM',
     isDispensingActive: target === 'dispensing',
     isLoadingFeedActive: target === 'loading',
@@ -329,7 +331,7 @@ export function stepSimulation(state: SimulationState, rawDtSec: number): Simula
         id: `cycle-${state.totalCycles + 1}-st-${wp.stationIndex}-${Math.round(nextElapsed * 10)}`,
         cycle: state.totalCycles + 1,
         stationLabel: wp.label,
-        dispensedKg: 4.5,
+        dispensedKg: RATION_PER_STATION_KG,
         timestampSim: formatSimTime(nextElapsed),
         hopperAfterPct: Math.round(nextHopper),
       };

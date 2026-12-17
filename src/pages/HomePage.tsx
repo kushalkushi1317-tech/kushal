@@ -132,9 +132,9 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div>
             <div className="text-xs text-slate-500">Hopper Capacity</div>
             <div className="mt-1 font-display text-2xl font-bold tabular-nums text-slate-900">
-              40 kg
+              80 kg
             </div>
-            <div className="mt-0.5 text-xs text-slate-600">85 L 304 Stainless Hopper</div>
+            <div className="mt-0.5 text-xs text-slate-600">160 L 304 Stainless Hopper</div>
           </div>
           <div>
             <div className="text-xs text-slate-500">Shelter Coverage</div>

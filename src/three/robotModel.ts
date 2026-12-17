@@ -179,47 +179,47 @@ export function createFeedingRobot(mats: GoshalaMaterialLibrary): RobotAssembly 
   hopperGroup.position.set(-0.08, 0.61, 0);
 
   const hopperLower = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.46, 0.24, 0.34, 4),
+    new THREE.CylinderGeometry(0.5, 0.24, 0.32, 4),
     mats.brushedStainless,
   );
   hopperLower.rotation.y = Math.PI / 4;
-  hopperLower.scale.set(1.15, 1, 0.92);
-  hopperLower.position.y = 0.17;
+  hopperLower.scale.set(1.22, 1, 0.96);
+  hopperLower.position.y = 0.16;
   hopperLower.castShadow = true;
   hopperGroup.add(hopperLower);
 
   const hopperUpper = new THREE.Mesh(
-    new THREE.BoxGeometry(0.76, 0.28, 0.62),
+    new THREE.BoxGeometry(0.86, 0.34, 0.68),
     mats.brushedStainless,
   );
-  hopperUpper.position.y = 0.46;
+  hopperUpper.position.y = 0.49;
   hopperUpper.castShadow = true;
   hopperGroup.add(hopperUpper);
 
   // Hopper rim lip
   const hopperRim = new THREE.Mesh(
-    new THREE.BoxGeometry(0.82, 0.04, 0.68),
+    new THREE.BoxGeometry(0.92, 0.04, 0.74),
     mats.chassisDarkSteel,
   );
-  hopperRim.position.y = 0.61;
+  hopperRim.position.y = 0.68;
   hopperGroup.add(hopperRim);
 
   // Tubular stainless guardrail around hopper
-  const railPost1 = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.48, 8), mats.brushedStainless);
-  railPost1.position.set(-0.43, 0.35, -0.34);
+  const railPost1 = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.52, 8), mats.brushedStainless);
+  railPost1.position.set(-0.48, 0.38, -0.37);
   const railPost2 = railPost1.clone();
-  railPost2.position.set(-0.43, 0.35, 0.34);
-  const railCross = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.68, 8), mats.brushedStainless);
+  railPost2.position.set(-0.48, 0.38, 0.37);
+  const railCross = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.74, 8), mats.brushedStainless);
   railCross.rotation.x = Math.PI / 2;
-  railCross.position.set(-0.43, 0.59, 0);
+  railCross.position.set(-0.48, 0.64, 0);
   hopperGroup.add(railPost1, railPost2, railCross);
 
-  // Visible dynamic fodder mass inside hopper
+  // Visible dynamic fodder mass inside 80 kg hopper
   const hopperFeedMesh = new THREE.Mesh(
-    new THREE.BoxGeometry(0.7, 0.28, 0.56),
+    new THREE.BoxGeometry(0.8, 0.34, 0.62),
     mats.fodderFeed,
   );
-  hopperFeedMesh.position.y = 0.46;
+  hopperFeedMesh.position.y = 0.49;
   hopperGroup.add(hopperFeedMesh);
 
   root.add(hopperGroup);
@@ -445,10 +445,10 @@ export function createFeedingRobot(mats: GoshalaMaterialLibrary): RobotAssembly 
       const targetYaw = isDispensing && troughSide !== null ? Math.PI / 2 : 0;
       chuteGroup.rotation.y += (targetYaw - chuteGroup.rotation.y) * 0.32;
 
-      // Scale visible feed level inside hopper
+      // Scale visible feed level inside 80 kg hopper
       const fillFrac = Math.max(0.06, Math.min(1, hopperLevelPct / 100));
       hopperFeedMesh.scale.y = fillFrac;
-      hopperFeedMesh.position.y = 0.32 + fillFrac * 0.15;
+      hopperFeedMesh.position.y = 0.32 + fillFrac * 0.17;
 
       // Animate falling feed stream straight down into the concrete trough basin
       dispenseStream.visible = isDispensing;

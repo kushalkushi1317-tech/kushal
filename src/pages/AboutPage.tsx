@@ -49,7 +49,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               <li>
                 <strong className="text-slate-950">02. Low Center of Gravity:</strong> Placing the
                 24V battery tray and dual geared motors in the steel underframe keeps the vehicle
-                stable even when the stainless hopper carries 40 kg of silage.
+                stable even when the stainless hopper carries 80 kg of silage.
               </li>
               <li>
                 <strong className="text-slate-950">03. Cattle-Safe Ultrasonic Braking:</strong>{' '}

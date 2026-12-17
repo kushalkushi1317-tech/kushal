@@ -163,7 +163,7 @@ export const MilestonesPage: React.FC<MilestonesPageProps> = ({
               <Play className="h-3.5 w-3.5" />
               <span>
                 {selectedMilestone === 1
-                  ? 'Simulate Silo-to-Hopper Transfer'
+                  ? 'Simulate Direct Reservoir Collection'
                   : selectedMilestone === 2
                     ? 'Demonstrate Sensor Navigation'
                     : 'Run Full 8-Station Feeding Cycle'}

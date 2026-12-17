@@ -134,13 +134,13 @@ export function createGoshalaEnvironment(mats: GoshalaMaterialLibrary): GoshalaE
       root.add(column);
     }
 
-    // Steel gable roof truss spanning Z
+    // Steel gable roof truss spanning Z (pitches upward toward center ridge)
     const trussLeft = new THREE.Mesh(
       new THREE.BoxGeometry(0.14, 0.16, 7.9),
       mats.chassisDarkSteel,
     );
     trussLeft.position.set(px, 5.25, -3.7);
-    trussLeft.rotation.x = 0.21;
+    trussLeft.rotation.x = -0.21;
     root.add(trussLeft);
 
     const trussRight = new THREE.Mesh(
@@ -148,7 +148,7 @@ export function createGoshalaEnvironment(mats: GoshalaMaterialLibrary): GoshalaE
       mats.chassisDarkSteel,
     );
     trussRight.position.set(px, 5.25, 3.7);
-    trussRight.rotation.x = -0.21;
+    trussRight.rotation.x = 0.21;
     root.add(trussRight);
 
     const tieBeam = new THREE.Mesh(
@@ -159,13 +159,13 @@ export function createGoshalaEnvironment(mats: GoshalaMaterialLibrary): GoshalaE
     root.add(tieBeam);
   }
 
-  // Corrugated pitched roof panels (split north/south slopes with ridge vent skylight)
+  // Corrugated pitched roof panels (split north/south slopes meeting under central ridge vent)
   const northRoof = new THREE.Mesh(
     new THREE.BoxGeometry(24.6, 0.08, 7.8),
     mats.galvanizedRoof,
   );
   northRoof.position.set(0, 5.4, -3.95);
-  northRoof.rotation.x = 0.21;
+  northRoof.rotation.x = -0.21;
   northRoof.castShadow = true;
   root.add(northRoof);
   roofMeshes.push(northRoof);
@@ -175,7 +175,7 @@ export function createGoshalaEnvironment(mats: GoshalaMaterialLibrary): GoshalaE
     mats.galvanizedRoof,
   );
   southRoof.position.set(0, 5.4, 3.95);
-  southRoof.rotation.x = -0.21;
+  southRoof.rotation.x = 0.21;
   southRoof.castShadow = true;
   root.add(southRoof);
   roofMeshes.push(southRoof);
@@ -352,76 +352,90 @@ export function createGoshalaEnvironment(mats: GoshalaMaterialLibrary): GoshalaE
     }
   });
 
-  // 7. Milestone 1: Bulk Feed Reservoir Silo, Auger Transfer Pipe & Robot Docking Station
+  // 7. Milestone 1: Direct Overhead Bulk Feed Reservoir Silo (Zero Connecting Escalator)
+  // Positioned directly over the robot's 80 kg hopper at (-10.28, 0, 0) on a wide portal frame
+  // so the robot drives underneath and collects fodder straight from the reservoir discharge gate.
   const reservoirGroup = new THREE.Group();
-  reservoirGroup.position.set(-12.6, 0, -2.0);
+  reservoirGroup.position.set(-10.28, 0, 0);
 
-  // Silo concrete pad
-  const siloPad = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.85, 0.18, 24), mats.troughConcrete);
-  siloPad.position.y = 0.09;
-  reservoirGroup.add(siloPad);
+  // 4 wide portal steel support columns & concrete footings outside the robot drive/turn path
+  const gantryLegs: [number, number][] = [
+    [-1.35, -1.65],
+    [-1.35, 1.65],
+    [1.35, -2.15],
+    [1.35, 2.15],
+  ];
+  for (const [lx, lz] of gantryLegs) {
+    const pad = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.16, 0.36), mats.troughConcrete);
+    pad.position.set(lx, 0.08, lz);
+    reservoirGroup.add(pad);
 
-  // 4 steel support legs
-  for (let l = 0; l < 4; l++) {
-    const a = (l / 4) * Math.PI * 2 + Math.PI / 4;
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 1.4, 8), mats.chassisDarkSteel);
-    leg.position.set(Math.cos(a) * 1.05, 0.75, Math.sin(a) * 1.05);
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.25, 0.16), mats.chassisDarkSteel);
+    leg.position.set(lx, 1.2, lz);
     leg.castShadow = true;
     reservoirGroup.add(leg);
   }
 
-  // Lower hopper cone + main cylindrical silo + conical roof
-  const siloConeBottom = new THREE.Mesh(new THREE.ConeGeometry(1.35, 1.1, 24), mats.brushedStainless);
+  // Overhead gantry crossbeams supporting the elevated silo collar at Y = 2.28m
+  for (const bx of [-1.35, 1.35]) {
+    const span = bx < 0 ? 3.45 : 4.45;
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, span), mats.chassisDarkSteel);
+    beam.position.set(bx, 2.28, 0);
+    beam.castShadow = true;
+    reservoirGroup.add(beam);
+  }
+  for (const bz of [-0.95, 0.95]) {
+    const tie = new THREE.Mesh(new THREE.BoxGeometry(2.86, 0.14, 0.14), mats.chassisDarkSteel);
+    tie.position.set(0, 2.28, bz);
+    reservoirGroup.add(tie);
+  }
+
+  // Elevated reservoir silo centered directly above the robot hopper (top fits cleanly under shed roof)
+  const siloConeBottom = new THREE.Mesh(new THREE.ConeGeometry(1.25, 0.88, 24), mats.brushedStainless);
   siloConeBottom.rotation.x = Math.PI;
-  siloConeBottom.position.y = 1.15;
+  siloConeBottom.position.y = 2.38;
   siloConeBottom.castShadow = true;
   reservoirGroup.add(siloConeBottom);
 
-  const siloBody = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.35, 2.5, 24), mats.brushedStainless);
-  siloBody.position.y = 2.95;
+  const siloBody = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 1.85, 24), mats.brushedStainless);
+  siloBody.position.y = 3.74;
   siloBody.castShadow = true;
   reservoirGroup.add(siloBody);
 
   // Green brand band around silo
-  const siloBand = new THREE.Mesh(new THREE.CylinderGeometry(1.365, 1.365, 0.42, 24), mats.chassisGreen);
-  siloBand.position.y = 3.2;
+  const siloBand = new THREE.Mesh(new THREE.CylinderGeometry(1.265, 1.265, 0.36, 24), mats.chassisGreen);
+  siloBand.position.y = 3.92;
   reservoirGroup.add(siloBand);
 
-  const siloRoof = new THREE.Mesh(new THREE.ConeGeometry(1.45, 0.9, 24), mats.chassisDarkSteel);
-  siloRoof.position.y = 4.65;
+  const siloRoof = new THREE.Mesh(new THREE.ConeGeometry(1.34, 0.72, 24), mats.chassisDarkSteel);
+  siloRoof.position.y = 5.02;
   siloRoof.castShadow = true;
   reservoirGroup.add(siloRoof);
 
-  // Inclined auger transfer pipe extending from silo bottom to overhead loading chute above dock
-  const augerPipe = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.14, 0.14, 3.55, 12),
-    mats.chassisGreen,
-  );
-  augerPipe.position.set(1.16, 1.55, 1.0);
-  augerPipe.rotation.set(0.55, 0, -0.78);
-  augerPipe.castShadow = true;
-  reservoirGroup.add(augerPipe);
-
-  // Loading spout directly over robot hopper center (-10.28, 0.0) -> relative (+2.32, 2.0)
+  // Direct vertical gravity discharge sleeve directly above the robot's 80 kg hopper (no connecting escalator)
   const loadingSpout = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.24, 0.16, 0.48, 14),
+    new THREE.CylinderGeometry(0.24, 0.18, 0.36, 16),
     mats.brushedStainless,
   );
-  loadingSpout.position.set(2.32, 1.95, 2.0);
+  loadingSpout.position.set(0, 1.82, 0);
   reservoirGroup.add(loadingSpout);
 
   const siloAugerScrew = new THREE.Group();
-  siloAugerScrew.position.set(2.32, 1.72, 2.0);
-  const screwCore = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 8), mats.chassisDarkSteel);
-  siloAugerScrew.add(screwCore);
+  siloAugerScrew.position.set(0, 1.68, 0);
+  const gateRing = new THREE.Mesh(
+    new THREE.TorusGeometry(0.19, 0.025, 8, 18),
+    mats.chassisGreen,
+  );
+  gateRing.rotation.x = Math.PI / 2;
+  siloAugerScrew.add(gateRing);
   reservoirGroup.add(siloAugerScrew);
 
-  // Animated falling grain stream during loading
+  // Animated fodder dropping straight down from the reservoir valve into the robot hopper (Y = 1.64 -> 1.15)
   const loadingStream = new THREE.Group();
-  loadingStream.position.set(2.32, 1.65, 2.0);
-  for (let p = 0; p < 8; p++) {
+  loadingStream.position.set(0, 1.64, 0);
+  for (let p = 0; p < 10; p++) {
     const pellet = new THREE.Mesh(new THREE.DodecahedronGeometry(0.038, 0), mats.fodderFeed);
-    pellet.position.set(((p % 3) - 1) * 0.04, -p * 0.07, ((p % 2) - 0.5) * 0.04);
+    pellet.position.set(((p % 3) - 1) * 0.05, -p * 0.05, ((p % 2) - 0.5) * 0.05);
     loadingStream.add(pellet);
   }
   loadingStream.visible = false;
@@ -473,15 +487,15 @@ export function createGoshalaEnvironment(mats: GoshalaMaterialLibrary): GoshalaE
   const labelAnchors: LabelAnchor[] = [
     {
       id: 'reservoir',
-      label: 'Bulk Feed Reservoir Silo',
-      sublabel: 'Auger Feed Transfer',
-      worldPos: new THREE.Vector3(-12.6, 5.2, -2.0),
+      label: 'Direct Overhead Feed Reservoir',
+      sublabel: 'Gravity Valve Collection',
+      worldPos: new THREE.Vector3(-10.28, 5.2, 0),
     },
     {
       id: 'dock',
-      label: 'Robot Charging & Load Dock',
+      label: 'Robot Charging & Load Bay',
       sublabel: '24V Auto-Dock Pad',
-      worldPos: new THREE.Vector3(-10.8, 1.0, 2.2),
+      worldPos: new THREE.Vector3(-10.2, 1.0, 2.2),
     },
     {
       id: 'north-trough',
@@ -553,13 +567,13 @@ export function createGoshalaEnvironment(mats: GoshalaMaterialLibrary): GoshalaE
         cow.animate(elapsedSec, hasFeed, i * 1.15);
       });
 
-      // Loading stream animation
+      // Direct reservoir gravity stream animation
       loadingStream.visible = isLoadingFeed;
       if (isLoadingFeed) {
-        siloAugerScrew.rotation.y = elapsedSec * 7.5;
+        siloAugerScrew.rotation.y = elapsedSec * 4.0;
         loadingStream.children.forEach((pellet, idx) => {
-          const drop = (elapsedSec * 2.8 + idx * 0.14) % 1;
-          pellet.position.y = -drop * 0.65;
+          const drop = (elapsedSec * 3.0 + idx * 0.11) % 1;
+          pellet.position.y = -drop * 0.48;
         });
       }
     },

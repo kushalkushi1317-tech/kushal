@@ -1,6 +1,6 @@
 import React from 'react';
 import { Info, Battery, Gauge, Radar, CheckCircle2, Layers } from 'lucide-react';
-import { SimulationState, formatSimTime } from '../simulation/engine';
+import { HOPPER_CAPACITY_KG, SimulationState, formatSimTime } from '../simulation/engine';
 
 interface LiveDashboardProps {
   simState: SimulationState;
@@ -109,14 +109,14 @@ export const LiveDashboard: React.FC<LiveDashboardProps> = ({ simState }) => {
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>Feed Hopper Level</span>
-            <span className="font-mono tabular-nums text-slate-600">Max 40 kg</span>
+            <span className="font-mono tabular-nums text-slate-600">Max {HOPPER_CAPACITY_KG} kg</span>
           </div>
           <div className="mt-2 flex items-baseline justify-between">
             <span className="font-display text-2xl font-bold tabular-nums text-slate-900" data-testid="dash-hopper-level">
               {Math.round(simState.hopperLevelPct)}%
             </span>
             <span className="font-mono text-xs tabular-nums text-slate-600">
-              {((simState.hopperLevelPct / 100) * 40).toFixed(1)} kg
+              {((simState.hopperLevelPct / 100) * HOPPER_CAPACITY_KG).toFixed(1)} kg
             </span>
           </div>
           <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">

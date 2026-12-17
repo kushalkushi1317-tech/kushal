@@ -96,7 +96,7 @@ function getPresetPose(
     case 'milestone-1':
     case 'step-reservoir':
     case 'step-loading':
-      return { pos: [-15.8, 5.2, 5.8], target: [-11.2, 1.6, -0.8] };
+      return { pos: [-15.2, 3.8, 5.4], target: [-10.28, 1.75, 0] };
     case 'milestone-2':
     case 'step-navigation':
       return { pos: [robotX + 3.0, 2.5, robotZ + 3.4], target: [robotX, 0.55, robotZ] };
@@ -353,8 +353,13 @@ export const GoshalaViewport3D: React.FC<GoshalaViewport3DProps> = ({
         elapsedSec,
       });
 
-      // Roof transparency in Top View so interior shed floor & robot are clear
-      const roofOpacity = preset === 'top' ? 0.12 : 0.92;
+      // Roof transparency in Top View or Reservoir Focus so interior silo & robot are clear
+      const roofOpacity =
+        preset === 'top'
+          ? 0.12
+          : preset === 'milestone-1' || preset === 'step-reservoir' || preset === 'step-loading'
+            ? 0.25
+            : 0.92;
       environment.updateEnvironment({
         elapsedSec,
         troughLevels: st.troughLevels,
@@ -464,8 +469,8 @@ export const GoshalaViewport3D: React.FC<GoshalaViewport3DProps> = ({
       )}
 
       {/* Minimal Top-Left Context Badge */}
-      <div className="pointer-events-none absolute top-4 left-4 z-10 flex flex-wrap items-center gap-2">
-        <div className="rounded-lg border border-slate-900/15 bg-white/95 px-3 py-1.5 text-xs font-medium text-slate-900 shadow-sm">
+      <div className="pointer-events-none absolute top-4 left-4 z-10 flex max-w-[calc(100%-2rem)] flex-wrap items-center gap-2 sm:max-w-[56%]">
+        <div className="truncate rounded-lg border border-slate-900/15 bg-white/95 px-3 py-1.5 text-xs font-medium text-slate-900 shadow-sm">
           <span className="font-semibold text-emerald-800">
             {compactHeaderLabel || 'Interactive 3D Goshala'}
           </span>
@@ -487,8 +492,8 @@ export const GoshalaViewport3D: React.FC<GoshalaViewport3DProps> = ({
       {showLabels && (
         <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
           {[
-            { id: 'reservoir', label: 'Bulk Feed Reservoir Silo', sublabel: 'Auger Feed Transfer' },
-            { id: 'dock', label: 'Robot Charging & Load Dock', sublabel: '24V Auto-Dock Pad' },
+            { id: 'reservoir', label: 'Direct Overhead Feed Reservoir', sublabel: 'Gravity Valve Collection' },
+            { id: 'dock', label: 'Robot Charging & Load Bay', sublabel: '24V Auto-Dock Pad' },
             { id: 'north-trough', label: 'North Feeding Troughs (A1–A4)', sublabel: '4 Cattle Stations' },
             { id: 'south-trough', label: 'South Feeding Troughs (B1–B4)', sublabel: '4 Cattle Stations' },
             { id: 'fans', label: 'Overhead Ventilation Fans', sublabel: 'Airflow System' },
